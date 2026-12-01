@@ -8,7 +8,8 @@ Eine eigenständige Cyberpunk-Pixel-Art-Meme-Webseite für das CTF-Team **Street
 - Eigenes, per Canvas gezeichnetes Pixel-Pani-Puri-Maskottchen
 - Endlose Pani-Puri-Conga mit perspektivischem Cyberpunk-Portal und Chutney-Partikeln
 - Originaler 8-Bit-Sound, live mit der Web Audio API erzeugt
-- Stummschalter und reduzierte Bewegung
+- Automatisch reduzierte Bewegung bei entsprechender Systemeinstellung
+- Dezenter Hinweis auf drei versteckte Easter Eggs
 - Konami-Code-Easter-Egg: `↑ ↑ ↓ ↓ ← → ← → B A`
 - Kleine spielbare Chaat-Konsole mit versteckter CTF-Flag
 - Responsive Darstellung ohne externe Assets oder Abhängigkeiten
@@ -38,8 +39,8 @@ Die Seite benötigt keinen Build-Schritt und kein Backend.
 ## Bedienung
 
 - **EXECUTE PANI_PWNI.EXE** startet Animation und Musik.
-- **SOUND** schaltet die Musik stumm bzw. wieder ein.
-- **MOTION** reduziert alle nicht notwendigen Bewegungen.
+- Die Musik beginnt erst nach dem Klick auf **EXECUTE PANI_PWNI.EXE**.
+- Die Seite respektiert automatisch die Systemeinstellung für reduzierte Bewegung.
 - In der Party-Konsole führt `help` zu den verfügbaren Befehlen.
 - Der Konami-Code löst das geheime Samosa-Unwetter aus.
 

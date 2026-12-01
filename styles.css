@@ -96,23 +96,6 @@ button { color: inherit; }
 }
 .brand-mark span { color: var(--pink); }
 
-.controls { display: flex; gap: .5rem; pointer-events: auto; }
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  min-height: 44px;
-  border: 1px solid rgba(34, 247, 229, .55);
-  padding: .55rem .75rem;
-  background: rgba(7, 5, 13, .78);
-  color: var(--cyan);
-  cursor: pointer;
-  box-shadow: inset 0 0 14px rgba(34, 247, 229, .07);
-}
-.icon-button:hover, .icon-button:focus-visible { background: var(--cyan); color: var(--ink); outline: 2px solid var(--pink); outline-offset: 2px; }
-.icon-button[aria-pressed="true"] { border-color: var(--pink); color: var(--pink); }
-.control-label { font-size: .8rem; letter-spacing: .1em; }
-
 .screen {
   position: relative;
   min-height: 100svh;
@@ -176,6 +159,7 @@ button { color: inherit; }
   font-size: clamp(.72rem, 1.5vw, .9rem);
   text-transform: uppercase;
 }
+.secret-count { display: inline-block; margin-left: .65rem; color: var(--yellow); text-shadow: 0 0 10px rgba(247,255,74,.45); }
 
 h1, h2, h3, p { overflow-wrap: anywhere; }
 .glitch {
@@ -314,7 +298,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 540px) {
-  .control-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .terminal-bar { grid-template-columns: 1fr auto; }
   .terminal-bar > :nth-child(2) { display: none; }
   .boot-grid { padding: 1.4rem; }

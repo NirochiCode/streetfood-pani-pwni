@@ -6,9 +6,6 @@
   const partyScreen = $('#partyScreen');
   const executeButton = $('#execute');
   const terminalLog = $('#terminalLog');
-  const muteToggle = $('#muteToggle');
-  const motionToggle = $('#motionToggle');
-  const soundIcon = $('#soundIcon');
   const heroCanvas = $('#heroMascot');
   const matrixCanvas = $('#matrixCanvas');
   const partyCanvas = $('#partyCanvas');
@@ -20,7 +17,6 @@
   const state = {
     running: false,
     party: false,
-    muted: false,
     reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     samosaStorm: false,
     audio: null,
@@ -326,7 +322,6 @@
   }
 
   function playTone(freq, duration = .08, type = 'square', volume = .045, when = 0) {
-    if (state.muted) return;
     const audio = getAudio();
     if (!audio) return;
     const osc = audio.createOscillator();
@@ -341,39 +336,19 @@
   function playBlip(freq = 440, volume = .035) { playTone(freq, .055, 'square', volume); }
 
   function startMusic() {
-    if (state.musicTimer || state.muted) return;
+    if (state.musicTimer) return;
     getAudio();
     const melody = [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 369.99, 440, 587.33, 440, 369.99, 329.63, 415.30, 493.88, 659.25];
     const bass = [65.41, 65.41, 73.42, 73.42, 82.41, 82.41, 73.42, 98];
     let step = 0;
     const tick = () => {
-      if (!state.muted) {
-        playTone(melody[step % melody.length], .11, step % 4 === 3 ? 'sawtooth' : 'square', .026);
-        if (step % 2 === 0) playTone(bass[Math.floor(step / 2) % bass.length], .18, 'triangle', .05);
-        if (step % 4 === 0) playTone(110, .035, 'square', .018, .06);
-      }
+      playTone(melody[step % melody.length], .11, step % 4 === 3 ? 'sawtooth' : 'square', .026);
+      if (step % 2 === 0) playTone(bass[Math.floor(step / 2) % bass.length], .18, 'triangle', .05);
+      if (step % 4 === 0) playTone(110, .035, 'square', .018, .06);
       step++;
     };
     tick();
     state.musicTimer = window.setInterval(tick, 145);
-  }
-
-  function stopMusic() { if (state.musicTimer) { clearInterval(state.musicTimer); state.musicTimer = null; } }
-
-  function toggleMute() {
-    state.muted = !state.muted;
-    muteToggle.setAttribute('aria-pressed', String(state.muted));
-    muteToggle.title = state.muted ? 'Ton einschalten' : 'Ton stummschalten';
-    soundIcon.textContent = state.muted ? '×' : '♪';
-    if (state.muted) stopMusic(); else if (state.running) startMusic();
-  }
-
-  function toggleMotion() {
-    state.reducedMotion = !state.reducedMotion;
-    document.body.classList.toggle('reduce-motion', state.reducedMotion);
-    motionToggle.setAttribute('aria-pressed', String(state.reducedMotion));
-    motionToggle.title = state.reducedMotion ? 'Volle Bewegung einschalten' : 'Bewegung reduzieren';
-    if (!state.party && !state.reducedMotion) { drawHero(); drawMatrix(); }
   }
 
   function printCommand(text, success = false) {
@@ -429,12 +404,9 @@
 
   commandForm.addEventListener('submit', (event) => { event.preventDefault(); runCommand(commandInput.value); commandInput.value = ''; });
   executeButton.addEventListener('click', bootSequence);
-  muteToggle.addEventListener('click', toggleMute);
-  motionToggle.addEventListener('click', toggleMotion);
   heroCanvas.addEventListener('click', () => { state.heroClicks++; playBlip(340 + state.heroClicks * 35); if (state.heroClicks === 5) addLog('Mascot: “Stop poking me. Type cat flag.txt later.”', 'warn'); });
   window.addEventListener('resize', () => { particles.length = 0; });
 
-  motionToggle.setAttribute('aria-pressed', String(state.reducedMotion));
   if (state.reducedMotion) document.body.classList.add('reduce-motion');
   drawHero();
   drawMatrix();
