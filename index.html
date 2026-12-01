@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07050d">
+  <meta name="description" content="PANI_PWNI.EXE – die Cyberpunk-Pixel-Party des CTF-Teams Streetfood Pani Pwni.">
+  <title>PANI_PWNI.EXE — Streetfood CTF Crew</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#execute">Direkt zum Startknopf</a>
+
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar" aria-label="Seiteneinstellungen">
+    <span class="brand-mark" aria-label="Streetfood Pani Pwni">SP<span aria-hidden="true">/</span>PW</span>
+    <div class="controls">
+      <button id="motionToggle" class="icon-button" type="button" aria-pressed="false" title="Bewegung reduzieren">
+        <span aria-hidden="true">▥</span><span class="control-label">MOTION</span>
+      </button>
+      <button id="muteToggle" class="icon-button" type="button" aria-pressed="false" title="Ton stummschalten">
+        <span id="soundIcon" aria-hidden="true">♪</span><span class="control-label">SOUND</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="bootScreen" class="screen boot-screen" aria-labelledby="bootTitle">
+      <div class="terminal-shell">
+        <div class="terminal-bar" aria-hidden="true">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <span>root@streetfood: ~/pani_pwni</span>
+          <span>v4.0.4</span>
+        </div>
+
+        <div class="boot-grid">
+          <div class="terminal-copy">
+            <p class="eyebrow">CTF STREET UNIT // BERLIN NODE</p>
+            <h1 id="bootTitle" class="glitch" data-text="PANI_PWNI.EXE">PANI_<span>PWNI</span>.EXE</h1>
+            <p class="tagline">CRISPY SHELL. <span>ZERO-DAY FILLING.</span></p>
+
+            <div id="terminalLog" class="terminal-log" role="log" aria-live="polite" aria-label="Systemmeldungen">
+              <p><span class="prompt">$</span> ./scan_flavour_stack.sh</p>
+              <p><span class="ok">[OK]</span> tamarind.dll loaded</p>
+              <p><span class="ok">[OK]</span> mint_chutney encrypted</p>
+              <p><span class="warn">[!!]</span> spice level exceeds firewall</p>
+              <p><span class="cursor-line">Awaiting hungry operator<span class="cursor">_</span></span></p>
+            </div>
+
+            <button id="execute" class="execute-button" type="button">
+              <span class="button-corners" aria-hidden="true"></span>
+              <span class="button-main">EXECUTE PANI_PWNI.EXE</span>
+              <span class="button-sub">[ USER GESTURE REQUIRED ]</span>
+            </button>
+
+            <p class="boot-hint">Audio startet erst nach deinem Klick. Kopfhörer empfohlen, Hunger unvermeidlich.</p>
+          </div>
+
+          <div class="mascot-bay">
+            <div class="scan-label"><span>ENTITY_01</span><span class="status-live">● LIVE</span></div>
+            <canvas id="heroMascot" width="320" height="320" role="img" aria-label="Pixel-Art Pani-Puri-Maskottchen mit Neonbrille"></canvas>
+            <div class="stats" aria-hidden="true">
+              <span>CRUNCH <b>99</b></span>
+              <span>SPICE <b>∞</b></span>
+              <span>CVSS <b>CHAAT</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="konami-hint" aria-label="Geheimer Hinweis">↑ ↑ ↓ ↓ ← → ← → B A</p>
+    </section>
+
+    <section id="partyScreen" class="screen party-screen" aria-labelledby="partyTitle" hidden>
+      <canvas id="partyCanvas" aria-hidden="true"></canvas>
+
+      <div class="party-ui">
+        <div class="party-heading">
+          <p class="eyebrow">PAYLOAD DELIVERED // CONGA PROTOCOL ACTIVE</p>
+          <h2 id="partyTitle">YOU'VE BEEN <span>PANI PWND!</span></h2>
+          <p>Join the shell chain. No firewall survives the rhythm.</p>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div>CONGA MODE ∞ ✦ STREETFOOD PANI PWNI ✦ SHELLS FOLLOW SHELLS ✦ CAPTURE THE CHAAT ✦ CONGA MODE ∞ ✦ STREETFOOD PANI PWNI ✦ SHELLS FOLLOW SHELLS ✦ CAPTURE THE CHAAT ✦</div>
+        </div>
+
+        <div class="party-bottom">
+          <article class="command-deck" aria-labelledby="commandTitle">
+            <div class="deck-title">
+              <h3 id="commandTitle">CHAAT_CONSOLE</h3>
+              <span>try: help</span>
+            </div>
+            <div id="commandOutput" class="command-output" role="log" aria-live="polite">
+              <p>Guest shell opened. Find what the kitchen tried to hide.</p>
+            </div>
+            <form id="commandForm" autocomplete="off">
+              <label for="commandInput" class="sr-only">Terminal-Befehl</label>
+              <span aria-hidden="true">guest@pani:~$</span>
+              <input id="commandInput" name="command" type="text" spellcheck="false" maxlength="64" placeholder="help" aria-describedby="commandHelp">
+              <button type="submit">RUN</button>
+            </form>
+            <p id="commandHelp" class="sr-only">Gib help ein, um verfügbare Befehle zu sehen.</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="easterToast" class="toast" role="status" aria-live="assertive" hidden>
+        <strong>SAMOSA STORM UNLOCKED</strong>
+        <span>Achievement: carb overflow</span>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="noscript">PANI_PWNI.EXE benötigt JavaScript für Hack-Simulation, Pixel-Party und Sound.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
