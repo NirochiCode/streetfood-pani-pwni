@@ -29,7 +29,7 @@
 
   const palette = {
     outline: '#160c22', shellDark: '#8f431d', shell: '#e98932', shellLight: '#ffc45a',
-    pink: '#ff2bd6', cyan: '#22f7e5', yellow: '#f7ff4a', white: '#fff8e6', green: '#70ff6b'
+    pink: '#ff4fa3', cyan: '#50f6ff', yellow: '#ffd05a', coral: '#ff765e', purple: '#6f3bd1', white: '#fff8e6', green: '#70ff9b'
   };
 
   function pixelRect(ctx, x, y, w, h, color, size = 4) {
@@ -71,6 +71,11 @@
     pixelRect(ctx, 18, -38, 14, 14, palette.shellDark);
     pixelRect(ctx, -26, 34, 16, 13, palette.shellDark);
     pixelRect(ctx, 12, 39, 20, 10, '#d66c24');
+
+    // loud coastal shirt pattern
+    pixelRect(ctx, -42, 30, 18, 12, variant % 2 ? palette.pink : palette.cyan);
+    pixelRect(ctx, 25, 22, 16, 12, variant % 2 ? palette.cyan : palette.pink);
+    pixelRect(ctx, -8, 43, 14, 10, palette.purple);
 
     // filling / top opening
     pixelRect(ctx, -35, -48, 70, 18, palette.outline);
@@ -120,7 +125,7 @@
     return { width: rect.width, height: rect.height, dpr };
   }
 
-  const matrix = { columns: [], chars: '01<>/{}[]PANI_PWNI$#@' };
+  const matrix = { columns: [], chars: '01<>/{}[]VICE_CHAAT$★@' };
   function drawMatrix(time = 0) {
     const ctx = matrixCanvas.getContext('2d');
     const { width, height } = setupCanvas(matrixCanvas, ctx);
@@ -164,6 +169,83 @@
   }
 
   const samosas = [];
+
+  function drawPalm(ctx, x, groundY, scale = 1, flip = 1) {
+    ctx.save();
+    ctx.translate(x, groundY);
+    ctx.scale(flip * scale, scale);
+    ctx.fillStyle = '#160b2c';
+    ctx.strokeStyle = '#160b2c';
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-8, -58, 8, -116);
+    ctx.stroke();
+    ctx.translate(8, -116);
+    ctx.lineWidth = 7;
+    for (let i = 0; i < 7; i++) {
+      const angle = -2.85 + i * .48;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(Math.cos(angle) * 38, Math.sin(angle) * 22, Math.cos(angle) * 72, Math.sin(angle) * 58);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawViceBackdrop(ctx, width, height, time) {
+    const horizon = height * .59;
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, '#17092e');
+    sky.addColorStop(.42, '#6d245f');
+    sky.addColorStop(.72, '#e34f78');
+    sky.addColorStop(1, '#ff9b67');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, horizon);
+
+    const sunX = width * .78;
+    const sunY = height * .27;
+    const sunR = Math.min(width * .12, height * .16);
+    ctx.save();
+    ctx.shadowColor = palette.coral;
+    ctx.shadowBlur = 35;
+    ctx.fillStyle = palette.yellow;
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'destination-out';
+    for (let y = sunY + 4; y < sunY + sunR; y += 12) ctx.fillRect(sunX - sunR - 2, y, sunR * 2 + 4, 5);
+    ctx.restore();
+
+    // Coastal skyline with deterministic building heights.
+    ctx.fillStyle = '#24103d';
+    for (let x = 0; x < width; x += 34) {
+      const buildingH = 28 + ((x * 17) % 74);
+      ctx.fillRect(x, horizon - buildingH, 28, buildingH);
+      ctx.fillStyle = (x / 34) % 2 ? palette.pink : palette.cyan;
+      ctx.globalAlpha = .45;
+      for (let wy = horizon - buildingH + 10; wy < horizon - 8; wy += 14) ctx.fillRect(x + 7, wy, 4, 4);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#24103d';
+    }
+
+    drawPalm(ctx, width * .08, horizon + 16, width < 600 ? .7 : 1.08, 1);
+    drawPalm(ctx, width * .94, horizon + 20, width < 600 ? .65 : .98, -1);
+
+    const water = ctx.createLinearGradient(0, horizon, 0, height);
+    water.addColorStop(0, '#35144e');
+    water.addColorStop(.45, '#17244a');
+    water.addColorStop(1, '#09091d');
+    ctx.fillStyle = water;
+    ctx.fillRect(0, horizon, width, height - horizon);
+    ctx.globalAlpha = .18;
+    for (let y = horizon + 10; y < height; y += 18) {
+      const drift = state.reducedMotion ? 0 : Math.sin(time * .001 + y) * 25;
+      ctx.fillStyle = y % 36 ? palette.pink : palette.cyan;
+      ctx.fillRect(width * .56 + drift, y, Math.max(25, width * .24 - (y - horizon) * .22), 2);
+    }
+    ctx.globalAlpha = 1;
+  }
 
   function drawCongaPortal(ctx, width, height, time) {
     const pulse = state.reducedMotion ? .5 : (Math.sin(time * .0018) + 1) / 2;
@@ -235,14 +317,10 @@
     const { width, height } = setupCanvas(partyCanvas, ctx);
     if (!particles.length) initPartyParticles(width, height);
     ctx.clearRect(0, 0, width, height);
-    const huePulse = state.reducedMotion ? 0 : Math.sin(time * .0012) * 8;
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, '#07040f'); grad.addColorStop(.5, huePulse > 0 ? '#21052b' : '#091d2a'); grad.addColorStop(1, '#031b20');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, width, height);
-
+    drawViceBackdrop(ctx, width, height, time);
     drawCongaPortal(ctx, width, height, time);
 
-    ctx.strokeStyle = 'rgba(34,247,229,.10)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(80,246,255,.13)'; ctx.lineWidth = 1;
     const horizon = height * .6;
     for (let y = horizon; y < height; y += 28) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(width,y); ctx.stroke(); }
     for (let x = -width; x < width * 2; x += 70) { ctx.beginPath(); ctx.moveTo(width / 2, horizon); ctx.lineTo(x,height); ctx.stroke(); }
@@ -288,17 +366,17 @@
     if (state.running) return;
     state.running = true;
     executeButton.disabled = true;
-    executeButton.querySelector('.button-main').textContent = 'INJECTING CHUTNEY...';
+    executeButton.querySelector('.button-main').textContent = 'CALLING THE CREW...';
     bootScreen.classList.add('is-hacking');
     startMusic();
     const steps = [
-      ['> probing snack surface...', 330],
-      ['> bypassing calorie firewall...', 420],
-      ['> seasoning return address 0xCHAAT...', 430],
-      ['> popping shell (the crispy kind)...', 480],
-      ['[PWNED] root access tastes tamarindy.', 560]
+      ['> scanning the coastal strip...', 330],
+      ['> boosting getaway scooter...', 420],
+      ['> tuning VICE CHAAT FM...', 430],
+      ['> raising spice heat to five stars...', 480],
+      ['[CREW READY] sunset heist is live.', 560]
     ];
-    for (const [line, delay] of steps) { await wait(delay); addLog(line, line.includes('PWNED') ? 'warn' : ''); playBlip(line.includes('PWNED') ? 740 : 260 + Math.random() * 150, .055); }
+    for (const [line, delay] of steps) { const finale = line.includes('CREW READY'); await wait(delay); addLog(line, finale ? 'warn' : ''); playBlip(finale ? 740 : 260 + Math.random() * 150, .055); }
     await wait(300);
     bootScreen.classList.remove('is-hacking');
     bootScreen.classList.add('is-leaving');
@@ -338,8 +416,8 @@
   function startMusic() {
     if (state.musicTimer) return;
     getAudio();
-    const melody = [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 369.99, 440, 587.33, 440, 369.99, 329.63, 415.30, 493.88, 659.25];
-    const bass = [65.41, 65.41, 73.42, 73.42, 82.41, 82.41, 73.42, 98];
+    const melody = [329.63, 392, 493.88, 659.25, 587.33, 493.88, 392, 293.66, 369.99, 440, 554.37, 739.99, 659.25, 554.37, 440, 329.63];
+    const bass = [82.41, 82.41, 73.42, 73.42, 65.41, 65.41, 73.42, 98];
     let step = 0;
     const tick = () => {
       playTone(melody[step % melody.length], .11, step % 4 === 3 ? 'sawtooth' : 'square', .026);
@@ -348,7 +426,7 @@
       step++;
     };
     tick();
-    state.musicTimer = window.setInterval(tick, 145);
+    state.musicTimer = window.setInterval(tick, 155);
   }
 
   function printCommand(text, success = false) {
@@ -363,14 +441,15 @@
     const cmd = raw.trim().toLowerCase();
     printCommand(`guest@pani:~$ ${raw}`);
     const commands = {
-      help: 'commands: ls, cat menu.txt, cat flag.txt, whoami, clear, dance, spice',
-      ls: 'menu.txt  recipes/  flag.txt.locked  definitely_not_a_flag/',
-      'cat menu.txt': 'Today: buffer overflow bhaji + cross-site samosa + pani puri root shell',
+      help: 'commands: ls, cat menu.txt, cat flag.txt, whoami, clear, dance, heat, spice',
+      ls: 'dispatch.log  menu.txt  rides/  flag.txt.locked  palm_trees/',
+      'cat menu.txt': 'Tonight: Vice Pani + getaway samosa + neon mint chutney',
       'cat flag.txt': 'flag{too_spicy_to_pwn}',
       'cat flag.txt.locked': 'flag{too_spicy_to_pwn}',
-      whoami: 'hungry_guest (sudo privileges revoked by chef)',
-      dance: 'Dance protocol already at 127%. Please stand clear of the chutney.',
-      spice: 'ScovilleException: integer overflow. Nice.'
+      whoami: 'coastal_runner (wanted for crimes against bland food)',
+      dance: 'Vice Chaat FM is already at 127%. The whole coast is moving.',
+      heat: 'SPICE HEAT: ★★★★★ — lose the tail, keep the chutney.',
+      spice: 'ScovilleException: five-star integer overflow. Nice.'
     };
     if (cmd === 'clear') { commandOutput.innerHTML = ''; return; }
     if (!cmd) return;

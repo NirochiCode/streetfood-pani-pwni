@@ -1,13 +1,14 @@
-# PANI_PWNI.EXE
+# PANI PWNI: VICE CHAAT
 
-Eine eigenständige Cyberpunk-Pixel-Art-Meme-Webseite für das CTF-Team **Streetfood Pani Pwni**.
+Eine eigenständige tropische Neon-Pixel-Art-Meme-Webseite für das CTF-Team **Streetfood Pani Pwni** – mit Küsten-Sonnenuntergang und Crime-Game-Parodie, aber ohne fremde Spiel-, Bild- oder Musik-Assets.
 
 ## Enthalten
 
-- Simulierte Hacker-Bootsequenz mit Terminal-Log
+- Simulierte Chaat-City-Dispatch-Sequenz mit Terminal-Log
 - Eigenes, per Canvas gezeichnetes Pixel-Pani-Puri-Maskottchen
-- Endlose Pani-Puri-Conga mit perspektivischem Cyberpunk-Portal und Chutney-Partikeln
-- Originaler 8-Bit-Sound, live mit der Web Audio API erzeugt
+- Endlose Pani-Puri-Conga vor Pixel-Skyline, Palmen, Wasser und Neon-Sonnenuntergang
+- Originaler 8-Bit-Synthwave-Sound, live mit der Web Audio API erzeugt
+- Five-Star-Spice-Level und VICE CHAAT FM
 - Automatisch reduzierte Bewegung bei entsprechender Systemeinstellung
 - Dezenter Hinweis auf drei versteckte Easter Eggs
 - Konami-Code-Easter-Egg: `↑ ↑ ↓ ↓ ← → ← → B A`
@@ -38,8 +39,8 @@ Die Seite benötigt keinen Build-Schritt und kein Backend.
 
 ## Bedienung
 
-- **EXECUTE PANI_PWNI.EXE** startet Animation und Musik.
-- Die Musik beginnt erst nach dem Klick auf **EXECUTE PANI_PWNI.EXE**.
+- **START VICE_CHAAT.EXE** startet Animation und Musik.
+- Die Musik beginnt erst nach dem Klick auf **START VICE_CHAAT.EXE**.
 - Die Seite respektiert automatisch die Systemeinstellung für reduzierte Bewegung.
 - In der Party-Konsole führt `help` zu den verfügbaren Befehlen.
 - Der Konami-Code löst das geheime Samosa-Unwetter aus.
