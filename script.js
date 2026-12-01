@@ -23,6 +23,7 @@
     musicTimer: null,
     animationFrame: 0,
     lastFrame: 0,
+    congaTravel: 0,
     konamiIndex: 0,
     heroClicks: 0
   };
@@ -278,16 +279,16 @@
     ctx.restore();
   }
 
-  function drawCongaChain(ctx, width, height, time) {
+  function drawCongaChain(ctx, width, height, time, delta) {
     const mobile = width < 600;
     const spacing = mobile ? 132 : 188;
-    const count = Math.ceil(width / spacing) + 4;
-    const speed = state.reducedMotion ? 0 : time * (mobile ? .045 : .07);
-    const offset = speed % spacing;
+    const count = Math.ceil(width / spacing) + 6;
+    const trackWidth = count * spacing;
+    if (!state.reducedMotion) state.congaTravel = (state.congaTravel + delta * (mobile ? .045 : .07)) % trackWidth;
     const baseY = Math.min(height * .59, height - (mobile ? 250 : 285));
 
-    for (let i = -2; i < count; i++) {
-      const x = i * spacing + offset;
+    for (let i = 0; i < count; i++) {
+      const x = ((i * spacing + state.congaTravel) % trackWidth) - spacing * 3;
       const phase = i * .78 + (state.reducedMotion ? 0 : time * .006);
       const wave = state.reducedMotion ? Math.sin(i) * 8 : Math.sin(phase) * (mobile ? 14 : 25);
       const scale = mobile ? .66 : .88 + ((i + 20) % 3) * .07;
@@ -315,6 +316,8 @@
   function partyLoop(time = 0) {
     const ctx = partyCanvas.getContext('2d');
     const { width, height } = setupCanvas(partyCanvas, ctx);
+    const delta = state.lastFrame ? Math.min(time - state.lastFrame, 40) : 0;
+    state.lastFrame = time;
     if (!particles.length) initPartyParticles(width, height);
     ctx.clearRect(0, 0, width, height);
     drawViceBackdrop(ctx, width, height, time);
@@ -342,7 +345,7 @@
       if (!state.reducedMotion) { p.y += p.speed; p.x += Math.sin(p.y * .03); if (p.y > height) p.y = -10; }
     });
 
-    drawCongaChain(ctx, width, height, time);
+    drawCongaChain(ctx, width, height, time, delta);
 
     if (state.samosaStorm) {
       if (!state.reducedMotion && samosas.length < 45 && Math.random() > .45) samosas.push({ x: Math.random() * width, y: -30, s: 12 + Math.random() * 14, speed: 2 + Math.random() * 4, r: Math.random() * 3 });
